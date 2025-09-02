@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='https://www.psu.edu/'>Pennsylvania State University</a>. PhD Student in Computer Science.
+subtitle: <a href='https://www.psu.edu/'>Pennsylvania State University</a>. PhD Student in Information Science and Technology.
 
 profile:
   align: right
@@ -27,8 +27,9 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a PhD student in Computer Science at Pennsylvania State University, where I focus on research in machine learning and computer science. My academic journey is driven by a passion for advancing knowledge in these fields and contributing to the scientific community.
+I am a PhD student in Information Science and Technology at Pennsylvania State University, where I focus on research in Large Language Models, Vision-Language Models, and AI for Science.
 
-My research interests span across various areas of computer science, with particular emphasis on machine learning applications and methodologies. I am committed to producing high-quality research that can make meaningful contributions to the field.
+My research interests span various areas of computational science, with particular emphasis on the applications and methodologies of LLMs and VLMs for scientific discovery and reasoning. I am delighted to work with brilliant minds in our community during my PhD.
 
 Feel free to explore my [publications](/publications/), [projects](/projects/), and [repositories](/repositories/) to learn more about my work. You can also check out my [teaching](/teaching/) experience and materials.
+so ar
