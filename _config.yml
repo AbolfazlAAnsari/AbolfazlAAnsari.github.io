@@ -170,10 +170,8 @@ kramdown:
       line_numbers: false
       start_line: 1
 
-# Disable problematic features for GitHub Pages
 sass:
   style: compressed
-  sass_dir: _sass
 
 # Includes & excludes
 include: ["_pages", "_scripts"]
