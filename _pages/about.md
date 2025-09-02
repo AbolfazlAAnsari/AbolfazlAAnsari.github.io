@@ -6,12 +6,12 @@ subtitle: <a href='https://www.psu.edu/'>Pennsylvania State University</a>. PhD 
 
 profile:
   align: right
-  image: image_profile.jpg
+  image: abolfazl_profile.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>PhD Student</p>
     <p>Pennsylvania State University</p>
-    <p>PA, USA</p>
+    <p>PA 16802, USA</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
