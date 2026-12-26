@@ -1,0 +1,180 @@
+@font-face {
+  font-family: Inter;
+  src: url("assets/inter.woff2") format("woff2");
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("assets/franklin.woff2") format("woff2");
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+:root {
+  --ink: #202021;
+  --text: #343437;
+  --link: #3f54c1;
+  --top: clamp(3rem, 7.4svh, 5.25rem);
+  --reading: 35.5rem;
+  --portrait: 9.5rem;
+  --gutter: 3.1rem;
+  --side: 10.75rem;
+  --line: 1.67;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+* {box-sizing: border-box}
+body {margin:0; background:#fff; color:var(--text); font:1rem/var(--line) Inter, Arial, sans-serif; -webkit-font-smoothing:antialiased}
+::selection {background:#dfe7ff; color:#18234a}
+a {color:var(--link); text-decoration:none; text-underline-offset:.19em; text-decoration-thickness:1px}
+a:hover, a:focus-visible {text-decoration:underline}
+:focus-visible {outline:2px solid var(--link); outline-offset:4px}
+[tabindex="-1"]:focus {outline:none}
+.skip {position:fixed; z-index:5; left:1rem; top:.7rem; background:#fff; padding:.3rem .8rem; transform:translateY(-200%)}
+.skip:focus {transform:none}
+.layout {display:grid; grid-template-columns:var(--side) minmax(0,1fr); column-gap:var(--gutter); align-items:start; width:min(calc(100% - 5rem), calc(var(--side) + var(--gutter) + var(--reading))); margin:var(--top) auto 0}
+aside {position:sticky; top:var(--top)}
+.portrait {display:block; width:var(--portrait); height:var(--portrait); overflow:hidden; background:#e6e9fa}
+.portrait img {display:block; width:100%; height:100%; object-fit:cover; object-position:49% 50%; transform:scale(1.16); transform-origin:53% 52%}
+h1,h2,h3,h4 {font-family:"Libre Franklin", Inter, sans-serif; color:var(--ink); line-height:1.3; font-weight:700; letter-spacing:-.02em; margin:0}
+h1 {font-size:1.39rem; margin:1rem 0 .54rem; white-space:nowrap}
+h1 a, .social a {color:inherit}
+h1 a:hover {text-decoration:none; color:var(--link)}
+.social {display:flex; align-items:center; gap:.63rem; margin-left:-.2rem}
+.social a {display:inline-flex; align-items:center; justify-content:center; width:1.55rem; height:1.9rem; color:#171719}
+.social a:hover {opacity:.62}
+nav {margin-top:1rem; display:flex; flex-direction:column; align-items:start}
+nav a {line-height:1.95; font-size:1.01rem}
+nav a[aria-current] {color:var(--ink); font-weight:600}
+main {min-width:0}
+main section, article {scroll-margin-top:var(--top)}
+/* Only the main navigation targets get a full screen. Nested papers stay in Research. */
+main > section {min-height:100vh; padding-bottom:clamp(5.5rem,13vh,8.75rem)}
+#about {padding-bottom:4.5rem}
+h2 {font-size:1.65rem; margin-bottom:1.5rem}
+#hello {font-size:1.65rem; margin-top:-.21rem; margin-bottom:1.31rem}
+h3,h4 {font-size:1.14rem; line-height:1.42; letter-spacing:-.012em; font-weight:650; margin-bottom:.46rem}
+p {margin:0 0 1.32rem}
+section > :last-child, article > :last-child {margin-bottom:0}
+ul {padding-left:1.36rem; margin:.4rem 0 1.4rem}
+li {padding-left:.15rem; margin:.22rem 0}
+li::marker {font-size:.8em}
+.research-heading {display:flex; flex-wrap:wrap; gap:.45rem 1rem; align-items:baseline; justify-content:space-between; margin-bottom:1.5rem}
+.research-heading h2 {margin:0}
+.research-heading a {font-size:.95rem}
+#research article + article {margin-top:1.2rem}
+.authors {font-size:.916rem; line-height:1.52; margin:.2rem 0 0; color:#4f4e52; text-wrap:pretty}
+.authors span, .authors strong {white-space:nowrap}
+.authors strong {font-weight:650; color:var(--ink)}
+.venue {color:#56565b; font-size:.91rem; margin:.2rem 0 0}
+.preprints {margin-top:1.95rem}
+.preprints h3 {margin:0 0 .9rem}
+.preprints h3 span {font-weight:400; font-size:.9rem; color:#686569; margin-left:.4rem}
+#research article :is(h3,h4) {font:500 1rem/1.45 Inter, Arial, sans-serif; letter-spacing:normal; text-wrap:pretty; margin:0}
+.preprints sup {line-height:0; font-size:.78em; top:-.27em; position:relative; vertical-align:baseline}
+.credit {font-size:.84rem; color:#686569; margin:.2rem 0 0}
+#experience {min-height:calc(100vh - var(--top)); padding-bottom:3rem}
+#experience dl {margin:0 0 2.1rem}
+#experience dd {margin:0}
+.positions dt {display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.15rem .8rem; font-weight:600; color:var(--ink)}
+.positions dt:not(:first-child) {margin-top:1.2rem}
+.positions span, .service time {font-weight:400; color:#686569; font-size:.9rem; white-space:nowrap}
+.service {list-style:none; margin:.8rem 0 0; padding:0}
+.service li {display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:0; margin:0}
+.service li + li {margin-top:.65rem}
+@media (max-width:56rem) {
+  :root {--gutter:2.25rem; --side:10.1rem; --portrait:9rem}
+  .layout {width:calc(100% - 4rem)}
+}
+@media (max-width:45rem) {
+  :root {--top:1.8rem; --portrait:5.4rem; --line:1.62}
+  .layout {display:block; width:min(calc(100% - 2.8rem),var(--reading))}
+  aside {display:contents}
+  aside header {display:flex; align-items:center; gap:1.25rem; margin-bottom:1.1rem}
+  .portrait {flex:none}
+  h1 {font-size:1.42rem; margin:0 0 .32rem; white-space:normal}
+  .social {gap:.65rem}
+  nav {z-index:2; position:sticky; top:0; background:#fff; flex-direction:row; justify-content:space-between; align-items:center; min-height:3.4rem; margin:0 -1px; border-bottom:1px solid #eceef6}
+  nav a {display:flex; align-items:center; min-height:2.8rem; font-size:clamp(.875rem,3.92vw,1rem)}
+  main {padding-top:2.05rem}
+  main > section {padding-bottom:5.5rem}
+  h2, #hello {font-size:1.45rem; margin:0 0 1.1rem}
+  p {margin-bottom:1.08rem}
+  #about {min-height:calc(100vh - 12.9rem); scroll-margin-top:22rem; padding-bottom:5.5rem}
+  main section, article {scroll-margin-top:5rem}
+  #experience {min-height:calc(100vh - 5rem)}
+  .positions dt {flex-direction:column; gap:0}
+  .positions dd {font-size:.96rem}
+}
+@media (max-width:22rem) {
+  .layout {width:calc(100% - 2rem)}
+  aside header {gap:.8rem}
+  h1 {font-size:1.23rem}
+  nav {flex-wrap:wrap; gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+}
+
+#about p {text-wrap:pretty}
+#about a, .advisor {white-space:nowrap}
+@media (min-width:45.01rem) { .contact-line {display:block} }
+.pronunciation {font-size:.93em; color:#686569; white-space:nowrap}
+.news-icon {
+  font:1.12rem/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji,sans-serif;
+  font-variant-emoji:emoji;
+  text-align:center;
+  align-self:start;
+  margin-top:.23rem;
+}
+.updates .short-title {white-space:nowrap}
+.updates {
+  list-style:none;
+  margin:0;
+  padding:0 1rem 0 0;
+  --available-space: max(10rem, calc(100svh - var(--top) - 5.5rem));
+  max-height:min(var(--ten-updates, 100vh), var(--available-space));
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#a8afc6 #f2f4fa;
+  scrollbar-gutter:stable;
+  overscroll-behavior-y:auto;
+  background:
+    linear-gradient(white 45%, transparent) top / 100% 2rem local,
+    linear-gradient(transparent, white 55%) bottom / 100% 2rem local,
+    linear-gradient(#2020210d, transparent) top / 100% .65rem scroll,
+    linear-gradient(transparent, #2020210d) bottom / 100% .65rem scroll;
+  background-repeat:no-repeat;
+}
+.updates:focus-visible {outline-offset:5px}
+.updates::-webkit-scrollbar {width:5px}
+.updates::-webkit-scrollbar-track {background:#f2f4fa}
+.updates::-webkit-scrollbar-thumb {border-radius:3px; background:#a8afc6}
+.updates li {display:grid; grid-template-columns:6.85rem 1.4rem minmax(0,1fr); gap:.63rem; margin:0; padding:0; align-items:baseline}
+.updates li+li {margin-top:1.45rem}
+.updates time {font-size:.9rem; color:#686569; font-variant-numeric:tabular-nums; white-space:nowrap}
+#blog {scroll-margin-top:25rem; padding-bottom:2.5rem}
+#blog h2 {margin-top:-.21rem}
+@media (max-width:45rem) {
+  nav a {letter-spacing:-.015em}
+  .research-heading {margin-bottom:1.1rem}
+  .updates {--available-space:max(10rem, calc(100svh - 9.5rem)); padding-right:.75rem}
+  .updates li {grid-template-columns:6.02rem 1.15rem minmax(0,1fr); gap:.42rem}
+  .news-icon {font-size:1rem; margin-top:.21rem}
+  .updates .update {font-size:.94rem; line-height:1.59; text-wrap:pretty}
+  .service li > span {text-wrap:balance}
+  .updates li+li {margin-top:1.15rem}
+  .updates time {font-size:.875rem}
+}
+@media (max-width:24rem) {
+  .updates li {grid-template-columns:1.15rem 1fr; gap:.1rem .45rem}
+  .news-icon {grid-area:1 / 1; margin-top:.19rem}
+  .updates time {grid-area:1 / 2}
+  .updates .update {grid-area:2 / 2}
+  .service li {flex-direction:column; gap:0}
+}
+@media (min-width:45.01rem) and (max-height:34rem) {
+  :root {--portrait:5.4rem; --top:1rem}
+  h1 {margin:.35rem 0 .1rem}
+  nav {margin-top:.4rem}
+  nav a {line-height:1.62}
+}
